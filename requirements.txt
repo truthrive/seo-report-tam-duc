@@ -1,0 +1,9 @@
+google-api-python-client>=2.100
+google-auth>=2.23
+google-auth-oauthlib>=1.1
+nicegui>=3.0
+openpyxl>=3.1
+python-pptx>=1.0
+Pillow>=10.0
+anthropic>=2.0
+playwright>=1.50  # Quét chuyên sâu: chạy JavaScript trang mẫu (cần thêm: python -m playwright install chromium)

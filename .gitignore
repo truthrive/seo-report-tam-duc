@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+config.toml
+secrets/
+data/
+.vercel/
+.nicegui/
+
+# Tài liệu riêng của dự án Tâm Đức và bản xuất tĩnh: giữ trên máy, không đưa lên repo
+_tam-duc/
+dist/
+
+# Bản sao lưu hằng ngày (lệnh backup / daily)
+backups/
+
+# Engine chấm AI Readiness (geo-cli.exe, 24 MB): giữ trên máy, không đưa lên repo
+bin/

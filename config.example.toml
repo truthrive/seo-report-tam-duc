@@ -1,0 +1,59 @@
+# Sao chép file này thành config.toml rồi sửa.
+#
+# Bản bàn giao Mắt Kính Tâm Đức: đã điền sẵn website, GA4 và từ khóa thương hiệu.
+# Cần điền: email Owner ở [access] editors và link sheet dự án ở [okr] sheet.
+
+# Property trong Search Console của website đầu tiên, viết đúng như lệnh `python -m seo_report login` liệt kê.
+# Domain property: "sc-domain:tenmien.com"; URL-prefix property: "https://tenmien.com/"
+site_url = "https://matkinhtamduc.com/"
+
+# GA4 property cho lượt truy cập, dạng "properties/123456789" (lệnh login liệt kê sẵn).
+ga4_property = "properties/288379033"
+
+db_path = "data/seo.db"
+client_secret = "secrets/client_secret.json"
+token_path = "secrets/token.json"
+
+# Lần đầu lấy bù bao nhiêu tháng (GSC giữ tối đa 16 tháng).
+backfill_months = 16
+# Mỗi lần chạy lấy lại bao nhiêu ngày gần nhất, vì GSC còn cập nhật số liệu 2–3 ngày.
+refetch_days = 5
+
+[keywords]
+# Head KW và keyword phụ tính trên bao nhiêu ngày gần nhất (ổn định hơn tính theo tuần).
+window_days = 28
+# Keyword phụ phải có ít nhất bấy nhiêu impression trong khoảng trên, và position trung bình không quá max_position.
+min_impressions = 50
+max_position = 30
+max_secondary = 5
+# Từ khóa thương hiệu: query chứa các từ này (không phân biệt dấu, khoảng trắng) bị loại khỏi head/keyword phụ.
+brand_terms = ["tâm đức", "matkinhtamduc"]
+
+[rank]
+# Ngân sách check rank mỗi tháng (USD) của website đầu tiên. Không gắn được ★ khi ước tính vượt mức này.
+monthly_budget_usd = 20
+# Giá DataForSEO chế độ standard cho mỗi trang 10 kết quả. Kiểm tra lại khi DataForSEO đổi giá.
+price_per_page = 0.0006
+# 2704 = Việt Nam, toàn quốc. Thiết bị: mobile.
+location_code = 2704
+language_code = "vi"
+device = "mobile"
+
+[okr]
+# Google Sheet dự án: OKR / Weekly Task Tracker cho màn Công việc & OKR, tab KPI cam kết cho màn KPI.
+sheet = ""  # dán link Google Sheet dự án (tab OKRs, Weekly Task Tracker, KPI cam kết)
+okr_tab = "OKRs 3 tháng"
+weekly_tab = "Weekly Task Tracker"
+
+[access]
+# Owner: email duy nhất có toàn quyền (Phân quyền, Cài đặt tích hợp, sửa từ khóa check rank).
+# Mọi người khác thêm ở màn Quản trị → Phân quyền với quyền Guest (chỉ xem). Mở thẳng trên máy chạy tool luôn có toàn quyền.
+editors = []  # ví dụ ["owner@matkinhtamduc.com"]
+viewers = []  # cách cũ: email chỉ xem website đầu tiên; tool tự chuyển vào màn Phân quyền
+team_domain = ""  # Cloudflare Access (không bắt buộc), ví dụ "congty.cloudflareaccess.com"
+aud = ""  # Application Audience (AUD) tag của ứng dụng trong Cloudflare Access
+
+[drive]
+# Folder Drive của bạn chứa mọi folder / file tool tạo (link hoặc ID). Trống = tạo ở My Drive của tài khoản tool.
+# Tool cần quyền Google Drive đầy đủ để ghi vào folder này: chạy lại `python -m seo_report login` một lần.
+parent_folder = ""
