@@ -24,7 +24,7 @@ Tool báo cáo SEO cho website **matkinhtamduc.com**, chạy trên máy tính c�
 ## Bạn nhận được gì
 
 1. **Repo này:** mã nguồn tool.
-2. **File dữ liệu** (gửi riêng qua Google Drive, khoảng 280 MB): `seo.db` và thư mục `gbp_media`. Trong đó có 16 tháng số GSC, lịch sử Local SEO, thứ hạng, KPI và OKR của dự án đến ngày bàn giao. File này **không** nằm trong repo.
+2. **File dữ liệu** `seo-report-tam-duc-data.zip` (gửi riêng qua Google Drive, khoảng 60 MB): gồm `data/seo.db` và `data/gbp_media`. Trong đó có 16 tháng số GSC, lịch sử Local SEO, thứ hạng, KPI và OKR của dự án đến ngày bàn giao. File này **không** nằm trong repo.
 
 Không có file dữ liệu thì tool vẫn chạy và tự lấy lại 16 tháng số GSC ở lần đầu, nhưng mất lịch sử Local SEO, thứ hạng và KPI.
 
@@ -110,7 +110,7 @@ python -m venv .venv
 
 **3. Đặt file dữ liệu và khóa Google**
 
-- Tạo thư mục `data` trong `D:\seo-report`, rồi chép `seo.db` và thư mục `gbp_media` (từ link Drive) vào đó.
+- Giải nén `seo-report-tam-duc-data.zip` vào `D:\seo-report` (bấm chuột phải → Extract All, chọn `D:\seo-report`). File zip đã có sẵn thư mục `data`.
 - Tạo thư mục `secrets`, rồi chép `client_secret.json` (mục C) vào đó.
 
 Kết quả:
