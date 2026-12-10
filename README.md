@@ -85,24 +85,6 @@ Tool cần một "OAuth client" để xin quyền đọc số từ Google. Đăn
 
 File `client_secret.json` là khóa của project: không gửi cho người khác, không đưa lên repo.
 
-### D. Nhận lại file Google từ đơn vị SEO
-
-Một số file tool dùng đang nằm trong Google Drive của đơn vị SEO. Tool chạy bằng tài khoản Owner nên cần các file này nằm trong Drive của Tâm Đức (hoặc ít nhất Owner có quyền sửa).
-
-| File | Cần làm |
-|---|---|
-| Google Sheet dự án (OKRs, Weekly Task Tracker, KPI cam kết, Từ khóa cam kết) | Chuyển quyền sở hữu sang tài khoản Owner. Tool đọc OKR và ghi tab KPI vào sheet này |
-| Thư mục Drive "SEO Report – matkinhtamduc.com" (báo cáo đã xuất) | Chuyển quyền sở hữu hoặc tải về lưu. Tool không cần thư mục cũ: lần xuất báo cáo đầu tiên tool tự tạo thư mục mới trong Drive của Owner |
-
-**Cách chuyển quyền sở hữu** (đơn vị SEO làm): mở file trên Google Drive → **Chia sẻ** → thêm email Owner với quyền Người chỉnh sửa → bấm vào quyền của email đó → **Chuyển quyền sở hữu**. Owner mở email xác nhận để nhận.
-
-**Nếu Google không cho chuyển** (Google chỉ cho chuyển giữa hai tài khoản Gmail cá nhân, hoặc trong cùng một tổ chức Google Workspace):
-1. Đơn vị SEO chia sẻ sheet cho Owner quyền Người xem.
-2. Owner mở sheet → **Tệp → Tạo bản sao**, lưu vào Drive của mình.
-3. Dán link bản sao vào `[okr] sheet` trong `config.toml` (bước Cài đặt 4).
-4. Sau khi mở tool: vào **KPI cam kết**, bấm nút **⋮ → Đổi sheet / tạo sheet dự án mới** → Gỡ sheet, rồi dán link bản sao vào ô **Dán link Google Sheet đã có** → **Dùng sheet này**. Lịch sử KPI các tháng đã chốt vẫn giữ trong tool.
-
-**Quyền trên website:** GSC, GA4 và Google Business Profile là tài sản của Tâm Đức. Sau bàn giao, Tâm Đức tự quyết giữ hay gỡ quyền của tài khoản đơn vị SEO trên các property này; tool chỉ cần quyền của tài khoản Owner (mục B).
 
 ---
 
@@ -300,7 +282,7 @@ Rồi nhấp đúp `khoi_dong_lai.cmd`. Dữ liệu, `config.toml` và `secrets\
 | "Token Google hết hạn hoặc bị thu hồi" | Chạy lại `.\.venv\Scripts\python -m seo_report login` |
 | Local SEO báo "Tool chưa có quyền Google Business Profile" | Project chưa được Google duyệt API Business Profile (mục C.3), hoặc lúc `login` chưa tích quyền Business Profile |
 | Không thấy số GA4 / Traffic từ AI | Tài khoản Owner chưa có quyền xem GA4 property 288379033. Kiểm tra bằng `.\.venv\Scripts\python -m seo_report ga4-check` |
-| Màn KPI / OKR trống hoặc báo không đọc được sheet | Chưa điền `[okr] sheet` trong `config.toml`, tài khoản Owner chưa có quyền sửa sheet, hoặc màn KPI vẫn gắn sheet cũ của đơn vị SEO (mục D) |
+| Màn KPI / OKR trống hoặc báo không đọc được sheet | Chưa điền `[okr] sheet` trong `config.toml`, hoặc tài khoản Owner chưa có quyền sửa sheet |
 | Thứ hạng không cập nhật | Chưa nhập DataForSEO, tài khoản DataForSEO hết tiền, hoặc đã chạm ngân sách tháng |
 | Không mở được http://127.0.0.1:8080 | Nhấp đúp `mo_giao_dien.cmd`. Vẫn không được thì xem `data\web.log` |
 
